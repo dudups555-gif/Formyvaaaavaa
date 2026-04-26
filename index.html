@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I'm Sorry ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    color: white;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.2);
+}
+
+#page2 { display: none; }
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+h1 {
+    text-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+.reply {
+    font-size: 22px;
+    margin-top: 20px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.emoji {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+.sparkle {
+    position: fixed;
+    font-size: 10px;
+    animation: sparkle 2s linear infinite;
+}
+
+@keyframes sparkle {
+    50% { opacity: 1; transform: scale(1.5); }
+    100% { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="page1">
+    <h1>I'm sorry vaava will u forgive me..? 😔</h1>
+    <button onclick="showLove()">Yes 💚</button>
+    <button onclick="showLove()">Definitely 💖</button>
+</div>
+
+<div id="page2">
+    <h1>
+        Sorry vaavaa 💋<br>
+        Talk to mee 😔❤️<br>
+        I miss u so much 😭😘
+    </h1>
+
+    <p class="reply">Please reply… 🥺💔</p>
+</div>
+
+</div>
+
+<!-- YOUR LOCAL MUSIC FILE -->
+<audio id="music" loop playsinline>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showLove() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+
+    let music = document.getElementById("music");
+
+    // iPhone Safari fix
+    music.currentTime = 0;
+    music.play();
+
+    // backup trigger (important for Safari)
+    document.body.addEventListener("click", () => {
+        music.play();
+    });
+
+    setInterval(createEmoji, 300);
+    setInterval(createSparkle, 200);
+
+    setTimeout(() => {
+        alert("I miss u so much 😭❤️");
+    }, 2000);
+
+    setTimeout(() => {
+        alert("Don’t ignore me 😔💔");
+    }, 5000);
+}
+
+function createEmoji() {
+    const el = document.createElement("div");
+    el.classList.add("emoji");
+    const emojis = ["❤️","💋","😘","💕"];
+    el.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
+}
+
+function createSparkle() {
+    const sp = document.createElement("div");
+    sp.classList.add("sparkle");
+    sp.innerHTML = "✨";
+    sp.style.left = Math.random() * 100 + "vw";
+    sp.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 2000);
+}
+</script>
+
+</body>
+</html>
